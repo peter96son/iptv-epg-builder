@@ -3,7 +3,8 @@ name: Update EPG
 on:
   workflow_dispatch:
   schedule:
-    - cron: "17 */3 * * *"
+    - cron: "17 7,10,13,16,19,22 * * *"
+      timezone: "America/Los_Angeles"
 
 permissions:
   contents: write
