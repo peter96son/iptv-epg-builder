@@ -27,7 +27,7 @@ done
 for attempt in 1 2 3 4 5; do
   git fetch origin main
   if [[ "$publishes_bindings" == true ]] && ! git diff --quiet "$BUILD_BASE" origin/main -- \
-      data/epg-bindings.csv data/aliases.csv data/source_pins.csv; then
+      data/epg-bindings.csv data/aliases.csv data/source_pins.csv data/tvg_id_fixes.csv; then
     echo "EPG bindings changed after checkout. Run a fresh build from main before publishing."
     exit 1
   fi
