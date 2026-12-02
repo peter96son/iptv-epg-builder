@@ -2,6 +2,15 @@
 set -euo pipefail
 [[ "$#" -ge 2 ]] || { echo "usage: $0 <message> <path>..." >&2; exit 2; }
 MESSAGE="$1"; shift; FILES=("$@")
+BUILD_BASE="$(git rev-parse HEAD)"
+publishes_bindings=false
+for path in "${FILES[@]}"; do
+  if [[ "$path" == data/epg-bindings.csv ]]; then
+    publishes_bindings=true
+    break
+  fi
+done
+
 git config user.name "github-actions[bot]"
 git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 SNAPSHOT="$(mktemp -d)"; trap 'rm -rf "$SNAPSHOT"' EXIT
@@ -17,6 +26,11 @@ done
 
 for attempt in 1 2 3 4 5; do
   git fetch origin main
+  if [[ "$publishes_bindings" == true ]] && ! git diff --quiet "$BUILD_BASE" origin/main -- \
+      data/epg-bindings.csv data/aliases.csv data/source_pins.csv; then
+    echo "EPG bindings changed after checkout. Run a fresh build from main before publishing."
+    exit 1
+  fi
   git reset --hard origin/main
   git clean -fd
   restored=()
