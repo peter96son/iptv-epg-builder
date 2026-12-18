@@ -39,3 +39,18 @@ def test_previous_schedule(tmp_path, case):
         assert len(mappings) == len(tv.findall("channel")) == 1
         assert len(tv.findall("programme")) == 3
         assert mappings[0]["source"] == "iptv-online-primary"
+
+
+def test_live_report_keeps_now_and_next_titles(tmp_path, monkeypatch):
+    from src import epg_live_audit as audit
+    monkeypatch.setattr(audit, "OUT", tmp_path)
+    (tmp_path / "mapping.csv").write_text("playlist_name,output_tvg_id\nCPS USSR,cps-ussr\n")
+    xml = """<tv>
+    <programme channel="cps-ussr" start="20261217190000 +0000" stop="20261217210000 +0000"><title>Первый</title></programme>
+    <programme channel="cps-ussr" start="20261217210000 +0000" stop="20261217230000 +0000"><title>Второй</title></programme>
+    </tv>"""
+    (tmp_path / "epg.xml.gz").write_bytes(gzip.compress(xml.encode()))
+    result = audit.build(datetime(2026, 12, 17, 20, tzinfo=timezone.utc), strict=False)
+    row = result["channels"][0]
+    assert row["now"]["title"] == "Первый"
+    assert row["next"]["title"] == "Второй"

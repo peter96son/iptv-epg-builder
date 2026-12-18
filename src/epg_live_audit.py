@@ -62,9 +62,13 @@ def build(now=None,strict=True):
     ids={r.get("output_tvg_id","") for r in rows if r.get("output_tvg_id")}
     live={cid:{"now":None,"next":None} for cid in ids}
     with gzip.open(OUT/"epg.xml.gz","rb") as f:
-        for _,e in ET.iterparse(f,events=("end",)):
-            if e.tag.split("}")[-1]!="programme":
-                e.clear();continue
+        events = ET.iterparse(f, events=("start", "end"))
+        _, root = next(events)
+        for event, e in events:
+            # Child end events precede programme end. Keep title text until then.
+            if event != "end" or e.tag.split("}")[-1] != "programme":
+                continue
+            root.clear()
             cid=e.get("channel","")
             if cid in ids:
                 start=_ts(e.get("start","")); stop=_ts(e.get("stop",""))
