@@ -220,7 +220,8 @@ def build():
         # channels can still be discovered by the usual matcher.
         candidates = [
             i for i in unresolved
-            if (
+            if (name == "iptv-online-primary" or not channels[i].name.upper().startswith("CPS "))
+            and (
                 (
                     channels[i].name in pinned
                     and pinned[channels[i].name]["source"] == name
@@ -374,6 +375,7 @@ def build():
         # Family matching is discovery-only; never reassign a pinned channel.
         candidates = [i for i in unresolved if channels[i].name not in pinned
                       and channels[i].name not in evidence_quarantined
+                      and not channels[i].name.upper().startswith("CPS ")
                       and _rescue_eligible(channels[i])
                       and _group_allowed(channels[i].group, source_cfg)]
         if not candidates:
@@ -458,6 +460,24 @@ def build():
             if recovered:
                 stat["family_recovered"] = recovered
                 stat["matched"] = int(stat.get("matched", 0)) + recovered
+
+    from .guide_recovery import recover
+    recovered_names = []
+    for row, programmes in recover(OUTPUT, tv, channels, pinned, id_fixes, mappings, datetime.now(timezone)):
+        idx = row["_channel_index"]
+        if idx in unresolved:
+            unresolved.remove(idx)
+            final_groups[row["group"]] += 1
+            confidence_counts[str(row["confidence"])] += 1
+        cid = row["output_tvg_id"]
+        emitted_channel_ids.add(cid)
+        programme_count += len(programmes)
+        programme_counts_by_output[cid] += len(programmes)
+        usable_programme_counts_by_output[cid] += sum(
+            xmltv_programme_is_usable(p.get("start"), p.get("stop")) for p in programmes
+        )
+        recovered_names.append(row["playlist_name"])
+    print(f"[recovery] restored={len(recovered_names)}", flush=True)
 
     # v4.0 accuracy policy: do not invent schedules for channels without a
     # verified programme source. DITV and similar FAST/cinema channels remain
@@ -676,6 +696,7 @@ def build():
         "russian_cis_unmatched_candidates": russian_cis_report.get("candidate_channels", 0),
         "russian_cis_unsafe_candidates": russian_cis_report.get("requires_manual_or_dedicated_epg", 0),
         "top_unmatched_families": top_unmatched_families,
+        "recovered_from_previous": recovered_names,
         "programmes": programme_count,
         "sources": source_stats,
         "baseline_by_group": dict(baseline_groups),

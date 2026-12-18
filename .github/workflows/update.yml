@@ -52,7 +52,7 @@ jobs:
           EPG_PREFERRED_FUTURE_HOURS: "168"
           XMLTV_ARCHIVE_PAST_DAYS: "7"
           XMLTV_SPILL_THRESHOLD_BYTES: "4194304"
-        run: python run.py
+        run: python run.py || (sleep 45 && git restore --source=HEAD -- output data && python run.py)
       - name: Strict movie EPG QA
         env:
           PLAYLIST_URL: ${{ secrets.PLAYLIST_URL }}
@@ -94,6 +94,11 @@ jobs:
         shell: bash
         run: |
           bash .github/scripts/safe-publish.sh "Audit Worker delivery"             output/worker-audit.json             output/worker-audit.csv             output/worker-audit-gaps.csv             output/status.json
+      - name: Report failed release
+        if: failure()
+        run: |
+          echo "::error::EPG build or delivery verification failed. Check the failed step before using this release."
+          echo "EPG release failed at $(date -u). See the failed step above." >> "$GITHUB_STEP_SUMMARY"
       - name: Trim old workflow runs
         if: always()
         continue-on-error: true
