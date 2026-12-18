@@ -1,11 +1,11 @@
 {
   "builder_version": "13.11",
-  "generated_at": "2026-12-17T16:53:28.137560-08:00",
+  "generated_at": "2026-12-17T18:41:29.800723-08:00",
   "timezone": "America/Los_Angeles",
   "playlist_channels": 2631,
-  "baseline_matched_channels": 1666,
+  "baseline_matched_channels": 1667,
   "final_matched_channels": 2032,
-  "added_by_fallback_channels": 366,
+  "added_by_fallback_channels": 365,
   "unmatched_channels": 599,
   "postbuild_validated_channels": 2032,
   "postbuild_gap_channels": 0,
@@ -20,9 +20,9 @@
     "audited_channels": 2061,
     "quarantined_channels": 18,
     "status_counts": {
-      "unverified": 1969,
-      "probable": 74,
-      "wrong": 18
+      "unverified": 2042,
+      "wrong": 18,
+      "probable": 1
     }
   },
   "metadata_enrichment": {
@@ -54,53 +54,53 @@
     "metadata_deadline_seconds": 2100,
     "metadata_stopped_reason": "http_budget",
     "tmdb_new_title_resolutions": 0,
-    "programmes_considered": 345180,
-    "knowledge_hits": 12784,
-    "sqlite_title_hits": 19339,
-    "knowledge_alias_hits": 11354,
-    "programmes_enriched": 41608,
-    "programmes_with_genres": 41584,
-    "programmes_with_tmdb_overview": 41480,
-    "programmes_with_year": 41608,
-    "metadata_matches": 41608,
-    "imdb_entity_cache_hits": 780,
-    "programmes_with_runtime": 25401,
-    "programmes_with_poster": 23081,
-    "programmes_with_backdrop": 21567,
-    "imdb_dataset_lookups": 335,
-    "imdb_dataset_not_found": 335,
-    "imdb_entity_cache_updates": 335,
+    "programmes_considered": 345713,
+    "knowledge_hits": 12751,
+    "sqlite_title_hits": 19299,
+    "knowledge_alias_hits": 11329,
+    "programmes_enriched": 41422,
+    "programmes_with_genres": 41398,
+    "programmes_with_tmdb_overview": 41294,
+    "programmes_with_year": 41422,
+    "metadata_matches": 41422,
+    "imdb_entity_cache_hits": 980,
+    "programmes_with_runtime": 25308,
+    "programmes_with_poster": 22989,
+    "programmes_with_backdrop": 21480,
     "result_no_imdb_id": 619,
-    "in_run_memo_hits": 33144,
-    "sqlite_stale_retried": 19693,
-    "lookup_not_attempted": 39348,
+    "in_run_memo_hits": 32972,
+    "sqlite_stale_retried": 19681,
+    "lookup_not_attempted": 39285,
     "http_budget_exhausted": 1,
-    "knowledge_title_hits": 1430,
-    "result_not_found": 10259,
-    "sqlite_alias_hits": 3,
-    "programmes_with_existing_imdb": 1970,
-    "existing_metadata_normalized": 1970,
-    "episode_titles_collapsed": 5222,
-    "non_ru_en_titles_skipped": 1087,
-    "uk_titles_skipped": 957,
-    "non_fiction_skipped": 250247,
+    "knowledge_title_hits": 1422,
+    "imdb_dataset_lookups": 126,
+    "imdb_dataset_not_found": 126,
+    "imdb_entity_cache_updates": 126,
+    "result_not_found": 10231,
+    "programmes_with_existing_imdb": 1971,
+    "existing_metadata_normalized": 1971,
+    "episode_titles_collapsed": 5226,
+    "non_ru_en_titles_skipped": 1088,
+    "uk_titles_skipped": 958,
+    "non_fiction_skipped": 251055,
     "display_refresh_deferred": 31,
     "title_too_short": 1,
+    "sqlite_alias_hits": 1,
     "rating_refresh_errors": 1,
     "be_titles_skipped": 5,
     "unknown_titles_skipped": 125,
     "generic_schedule_blocks_skipped": 41,
-    "unique_report_rows": 27230
+    "unique_report_rows": 27153
   },
   "confidence_counts": {
-    "100": 98,
-    "99": 1605,
+    "100": 97,
+    "99": 1607,
     "96": 6,
-    "90": 352
+    "90": 351
   },
   "unmatched_family_count": 360,
-  "russian_cis_unmatched_candidates": 100,
-  "russian_cis_unsafe_candidates": 47,
+  "russian_cis_unmatched_candidates": 103,
+  "russian_cis_unsafe_candidates": 49,
   "top_unmatched_families": [
     {
       "family": "DITV",
@@ -203,12 +203,13 @@
       "dummy_no_epg_ids": 0
     }
   ],
-  "programmes": 350500,
+  "recovered_from_previous": [],
+  "programmes": 351027,
   "sources": [
     {
       "source": "iptv-online-primary",
       "status": "ok",
-      "matched": 1666,
+      "matched": 1667,
       "avg_confidence": 98.7
     },
     {
@@ -219,7 +220,7 @@
     {
       "source": "iptvx-noarch",
       "status": "ok",
-      "matched": 234,
+      "matched": 233,
       "avg_confidence": 92.4
     },
     {
@@ -238,7 +239,7 @@
       "source": "openbox-tsd",
       "status": "ok",
       "matched": 10,
-      "avg_confidence": 94.9
+      "avg_confidence": 94.8
     },
     {
       "source": "next-dedicated",
@@ -281,8 +282,9 @@
     },
     {
       "source": "epgpw-chestny-detektiv",
-      "status": "ok",
-      "matched": 0
+      "status": "failed",
+      "matched": 0,
+      "error": "Failed to fetch https://epg.pw/api/epg.xml?channel_id=537962 to disk after 2 attempts: The read operation timed out"
     },
     {
       "source": "epgpw-RU",
@@ -373,8 +375,9 @@
     },
     {
       "source": "teleguide-ru",
-      "status": "ok",
-      "matched": 0
+      "status": "failed",
+      "matched": 0,
+      "error": "Failed to fetch https://www.teleguide.info/download/new3/xmltv.xml.gz to disk after 2 attempts: IncompleteRead(0 bytes read, 4570302 more expected)"
     },
     {
       "source": "gabbarit-current",
@@ -403,7 +406,7 @@
   ],
   "baseline_by_group": {
     "Россия": 169,
-    "Кино": 154,
+    "Кино": 153,
     "Кинозалы": 232,
     "Кино 4K": 63,
     "Спорт": 189,
@@ -419,13 +422,13 @@
     "Латвия": 16,
     "Эстония": 10,
     "Германия": 70,
-    "Израиль": 38,
+    "Израиль": 39,
     "Италия": 65,
     "Испания": 3,
     "Польша": 81,
     "საქართველო": 45,
     "Молдова": 5,
-    "Болгария": 17,
+    "Болгария": 18,
     "Канада": 1,
     "Чехия": 1,
     "SkyLink": 12,
@@ -439,8 +442,8 @@
   },
   "final_by_group": {
     "Россия": 176,
-    "Кино": 200,
-    "Кинозалы": 353,
+    "Кино": 199,
+    "Кинозалы": 351,
     "Кино 4K": 66,
     "Спорт": 258,
     "Познавательные": 102,
@@ -455,13 +458,13 @@
     "Латвия": 12,
     "Эстония": 10,
     "Германия": 75,
-    "Израиль": 40,
+    "Израиль": 42,
     "Италия": 63,
     "Испания": 5,
     "Польша": 79,
     "საქართველო": 45,
     "Молдова": 6,
-    "Болгария": 22,
+    "Болгария": 23,
     "Канада": 2,
     "Чехия": 1,
     "SkyLink": 9,
@@ -474,39 +477,39 @@
     "Кинозалы UA": 0
   },
   "added_by_group": {
-    "Польша": -2,
-    "Франция": 1,
-    "UK": 15,
-    "Молдова": 1,
-    "Израиль": 2,
-    "Для взрослых": 6,
-    "Детские UA": 1,
-    "BE & NL": -1,
-    "Германия": 5,
-    "Спорт": 69,
-    "Эстония": 0,
-    "Кино 4K": 3,
-    "Чехия": 0,
-    "Италия": -2,
-    "Кинозалы": 121,
-    "საქართველო": 0,
-    "Болгария": 5,
-    "Латвия": -4,
-    "Литва": 3,
-    "Детские": 21,
-    "Кино": 46,
-    "Познавательные UA": 4,
-    "Новости": 2,
-    "Разное": 4,
-    "Узбекистан": 0,
-    "Россия": 7,
     "Испания": 2,
-    "Беларусь": 1,
-    "Канада": 1,
-    "Познавательные": 4,
-    "SkyLink": -3,
+    "Италия": -2,
+    "Казахстан": 4,
+    "საქართველო": 0,
+    "Чехия": 0,
+    "Латвия": -4,
+    "UK": 15,
+    "Франция": 1,
+    "Россия": 7,
+    "Детские": 21,
+    "Для взрослых": 6,
+    "Израиль": 3,
+    "Кино 4K": 3,
+    "Познавательные UA": 4,
+    "Польша": -2,
+    "Новости": 2,
     "Музыкальные": 50,
-    "Казахстан": 4
+    "Разное": 4,
+    "Болгария": 5,
+    "Кино": 46,
+    "BE & NL": -1,
+    "Канада": 1,
+    "Молдова": 1,
+    "Узбекистан": 0,
+    "Спорт": 69,
+    "Литва": 3,
+    "Беларусь": 1,
+    "Германия": 5,
+    "Детские UA": 1,
+    "Эстония": 0,
+    "Познавательные": 4,
+    "Кинозалы": 119,
+    "SkyLink": -3
   },
   "group_totals": {
     "Россия": 183,
@@ -574,10 +577,10 @@
     },
     "Болгария": {
       "total": 49,
-      "baseline": 17,
-      "final": 22,
+      "baseline": 18,
+      "final": 23,
       "added": 5,
-      "final_pct": 44.9
+      "final_pct": 46.9
     },
     "Германия": {
       "total": 103,
@@ -609,10 +612,10 @@
     },
     "Израиль": {
       "total": 89,
-      "baseline": 38,
-      "final": 40,
-      "added": 2,
-      "final_pct": 44.9
+      "baseline": 39,
+      "final": 42,
+      "added": 3,
+      "final_pct": 47.2
     },
     "Испания": {
       "total": 63,
@@ -644,10 +647,10 @@
     },
     "Кино": {
       "total": 238,
-      "baseline": 154,
-      "final": 200,
+      "baseline": 153,
+      "final": 199,
       "added": 46,
-      "final_pct": 84.0
+      "final_pct": 83.6
     },
     "Кино 4K": {
       "total": 67,
@@ -659,9 +662,9 @@
     "Кинозалы": {
       "total": 408,
       "baseline": 232,
-      "final": 353,
-      "added": 121,
-      "final_pct": 86.5
+      "final": 351,
+      "added": 119,
+      "final_pct": 86.0
     },
     "Латвия": {
       "total": 20,
@@ -783,9 +786,9 @@
       "Кинозалы",
       "Кинозалы UA"
     ],
-    "baseline": 449,
-    "final": 619,
-    "added": 170
+    "baseline": 448,
+    "final": 616,
+    "added": 168
   },
   "uhf_delivery": {
     "mode": "cloudflare-worker",
@@ -804,13 +807,13 @@
     {
       "source": "iptv-online-primary",
       "runs": 95,
-      "total_added": 143832,
+      "total_added": 143833,
       "successful_runs": 95
     },
     {
       "source": "iptvx-noarch",
       "runs": 95,
-      "total_added": 20050,
+      "total_added": 20049,
       "successful_runs": 95
     },
     {
@@ -943,7 +946,7 @@
       "source": "teleguide-ru",
       "runs": 95,
       "total_added": 250,
-      "successful_runs": 95
+      "successful_runs": 94
     },
     {
       "source": "epgshare-LV",
@@ -1069,7 +1072,7 @@
       "source": "epgpw-chestny-detektiv",
       "runs": 95,
       "total_added": 0,
-      "successful_runs": 90
+      "successful_runs": 89
     },
     {
       "source": "skyhigh-fhd",
@@ -1153,23 +1156,5 @@
   "channel_diagnostics": {
     "watchlist_channels": 12,
     "problem_channels": 1
-  },
-  "worker_audit": {
-    "worker_channels": 2622,
-    "mapping_channels": 1969,
-    "validated_epg_ids": 1750,
-    "audited_rows": 2631,
-    "ok_rows": 2621,
-    "gap_rows": 10,
-    "issue_counts": {
-      "wrong_tvg_id": 1,
-      "mapped_channel_missing_from_worker": 9
-    },
-    "worker_url": "https://private-uhf-playlist.peter96son.workers.dev/tv",
-    "worker_version": "3.0.10-v14.12.3",
-    "worker_cache": "bypass",
-    "worker_mapping_loaded": "true",
-    "attempt": 6,
-    "status": "gaps_found"
   }
 }
