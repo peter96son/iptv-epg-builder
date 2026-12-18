@@ -28,6 +28,17 @@ from .metadata_backfill import backfill_tree
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "output"
 
+def _feed_channel_id(source, binding_id):
+    if binding_id in source.channels:
+        return binding_id
+    if source.name == "iptv-online-primary" and binding_id:
+        # IPTV.online switched from X-prefixed IDs to bare IDs in December 2026.
+        alternate = binding_id[1:] if binding_id.startswith("X") else "X" + binding_id
+        if alternate in source.channels:
+            return alternate
+    return None
+
+
 def _source_url(source: dict) -> str:
     return source.get("url") or source.get("xmltv") or source.get("epg_url") or ""
 
@@ -276,7 +287,7 @@ def build():
         for i in candidates:
             saved = pinned.get(channels[i].name)
             if saved is not None:
-                sid = saved["source_id"] if saved["source_id"] in source.channels else None
+                sid = _feed_channel_id(source, saved["source_id"])
                 method = "sticky" if sid else "sticky-missing"
                 try:
                     confidence = int(saved.get("confidence") or 90)
@@ -285,7 +296,10 @@ def build():
             else:
                 sid, method, confidence = matcher.match(channels[i], source, source_cfg, allow_family=False)
             if sid:
-                matches[i] = (sid, method, confidence)
+                # Keep the stable ID for the registry and binding audit. Read
+                # programmes using the ID actually present in this XMLTV file.
+                binding_id = saved["source_id"] if saved is not None else sid
+                matches[i] = (binding_id, method, confidence)
                 by_source_id[sid].append(i)
 
         if not matches:
@@ -296,7 +310,7 @@ def build():
         for sid, indices in by_source_id.items():
             for i in indices:
                 ch = channels[i]
-                out_id = id_fixes.get(ch.name) or (ch.tvg_id if is_real_tvg_id(ch.tvg_id) else sid)
+                out_id = id_fixes.get(ch.name) or (ch.tvg_id if is_real_tvg_id(ch.tvg_id) else matches[i][0])
                 if out_id not in output_ids_for_source_id[sid]:
                     output_ids_for_source_id[sid].append(out_id)
                 if out_id not in emitted_channel_ids:
